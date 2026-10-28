@@ -5,6 +5,7 @@ CS303 final project: 2D puzzler game
 
 # Reqs
 Godot ver 4.7.2 (updated via Steam)
+
 GitHub Desktop or github CLI thru terminal of choice (probably WSL)
 
 > # Please don't commit directly to main, unless you're updating the README via the site
