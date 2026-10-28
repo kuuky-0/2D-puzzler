@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://mjpn3bmshdp1"]
+
+[node name="Map" type="Node2D" unique_id=1892678315]
+
+[node name="floor" type="TileMapLayer" parent="." unique_id=837332009]
+
+[node name="wall" type="TileMapLayer" parent="." unique_id=227641902]
+
+[node name="objects" type="Node2D" parent="." unique_id=1179677213]
