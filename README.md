@@ -1,12 +1,28 @@
 # 2D-puzzler
-CS303 final project: 2D puzzler game
+CS303 final project: 2D puzzler - Duck game
 
-Thinking of using flood fill algorithm
+main idea: you play as mother duck and spawn into a tilemap
+- around the tilemap exists your children of whom will be picked up when you move adjacent to them
+- your children can be lost if you move, ordinally (NESW), through a path they can't follow you through
+  - i.e. they collide with a wall as you move through a path
+- all movement is ordinal
+- there exists an 'ugly duckling' that MUST be picked up to solve the puzzle and MUST be left behind to complete the level
+- at the end of the level, there will be a check of how many ducks + ugly duckings you picked up vs how many ducks were in the stage that will serve as the player's 'grade' at the end of ea. level
+  - ea. ugly ducking is a minus point
+  - ea. missing duck is a minus point
+
+Thinking of using flood fill algorithm for picking up key objects
 
 # Flood fill alg
 - think paint bucket fill tool in MSPaint, Krita, Photoshop, GIMP, etc.
 
 # Authors: Jingtao Li, Isaac Deshon, Samuel Grad, Jenna Reiter
+
+## Responsibilities are assigned as follows:
+- Jingtao: 'undo' and 'reset stage'
+- Isaac: level completion checks
+- Samuel: flood fill
+- Jenna: levels, movement, and assets
 
 # Reqs
 Godot ver 4.7.2 (updated via Steam)
@@ -18,7 +34,7 @@ GitHub Desktop or github CLI thru terminal of choice (probably WSL)
 
 # index
 - [initial setup details](#initial-setup-design-details-and-decisions-made-category-to-be-deleted-later)
-- [Schedule](#per-writeup)
+- [schedule](#per-writeup)
   - [milestones](#milestones)
   - [stretch goals](#stretch-goals)
 
