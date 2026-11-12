@@ -1,4 +1,4 @@
-# 2D-puzzler
+# Ugly Ducklings
 CS303 final project: 2D puzzler - Duck game
 
 main idea: you play as mother duck and spawn into a tilemap
