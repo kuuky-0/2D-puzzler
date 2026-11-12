@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://c6hyieh23ac5v"]
+
+[ext_resource type="Texture2D" uid="uid://df2us021fu15y" path="res://assets/sprite/MamaDuck-Sheet.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(28.5, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
+atlas = ExtResource("1_3vyb7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhqgy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e48y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epypp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hol4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epypp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e48y")
+}],
+"loop": 1,
+"name": &"blink",
+"speed": 5.0
+}]
+
+[node name="Player" type="Node2D" unique_id=1320051738]
+
+[node name="Mama Duck" type="CharacterBody2D" parent="." unique_id=1794180474]
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mama Duck" unique_id=1694206782]
+shape = SubResource("RectangleShape2D_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Mama Duck" unique_id=1102784683]
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+animation = &"blink"
