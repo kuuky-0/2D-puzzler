@@ -1,21 +1,27 @@
 extends CharacterBody2D
 
 
-const SPEED = 300.0
+const tile_size: Vector2 = Vector2(32, 32)
+var sprite_node_pos_tween: Tween
 
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_up") and !$up.is_colliding():
+		_move(Vector2(0,-1))
+	elif Input.is_action_just_pressed("ui_down") and !$down.is_colliding():
+		_move(Vector2(0,1))
+	elif Input.is_action_just_pressed("ui_left") and !$left.is_colliding():
+		_move(Vector2(-1,0))
+	elif Input.is_action_just_pressed("ui_right") and !$right.is_colliding():
+		_move(Vector2(1,0))
+		
+func _move(dir: Vector2):
+	global_position += dir * tile_size
+	print(global_position) #debug
+	$AnimatedSprite2D.global_position = global_position - dir * tile_size
 	
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var directionX := Input.get_axis("ui_left", "ui_right")
-	var directionY := Input.get_axis("ui_up", "ui_down")
-	
-	# combine directions
-	var direction := Vector2(directionX, directionY).normalized()
-
-	# move
-	velocity = direction * SPEED
-	
-	move_and_slide()
+	if sprite_node_pos_tween:
+		sprite_node_pos_tween.kill()
+	sprite_node_pos_tween = create_tween()
+	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	sprite_node_pos_tween.tween_property($AnimatedSprite2D, "position", Vector2.ZERO, 0.185).set_trans(Tween.TRANS_SINE)
