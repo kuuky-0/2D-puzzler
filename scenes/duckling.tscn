@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1s2y0bwwu8xj"]
+
+[ext_resource type="Script" uid="uid://ccv7si1nlf54q" path="res://scripts/duckling.gd" id="1_anckv"]
+
+[node name="Duckling" type="Node2D" unique_id=927188820]
+script = ExtResource("1_anckv")

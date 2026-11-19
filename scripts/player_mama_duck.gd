@@ -1,24 +1,41 @@
+class_name PlayerMamaDuck
 extends CharacterBody2D
 
+signal move_requested(direction: Vector2i) # used to call the flood fill code
 
 const tile_size: Vector2 = Vector2(32, 32)
 var sprite_node_pos_tween: Tween
+var cell := Vector2i.ZERO # used in flood fill code to track player node position
 
-
-func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_up") and !$up.is_colliding():
-		_move(Vector2(0,-1))
-	elif Input.is_action_just_pressed("ui_down") and !$down.is_colliding():
-		_move(Vector2(0,1))
-	elif Input.is_action_just_pressed("ui_left") and !$left.is_colliding():
-		_move(Vector2(-1,0))
-	elif Input.is_action_just_pressed("ui_right") and !$right.is_colliding():
-		_move(Vector2(1,0))
+func _ready() -> void:
+	# gets player position in grid
+	cell = Vector2i((global_position / tile_size).floor())
+# I removed the ray casts because they will fail when they detect another duck
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_up"):
+		# _move(Vector2(0,-1))
+		request_move(Vector2i.UP)
+	elif Input.is_action_just_pressed("ui_down"):
+		# _move(Vector2(0,1))
+		request_move(Vector2i.DOWN)
+	elif Input.is_action_just_pressed("ui_left"):
+		# _move(Vector2(-1,0))
+		request_move(Vector2i.LEFT)
+	elif Input.is_action_just_pressed("ui_right"):
+		# _move(Vector2(1,0))
+		request_move(Vector2i.RIGHT)
 		
-func _move(dir: Vector2):
-	global_position += dir * tile_size
+	
+# calls the flood fill with the direction specified in _physics_process	
+func request_move(dir: Vector2i) -> void:
+	move_requested.emit(dir)
+	
+# changed to be called from flood fill since that needs to validate the move
+func apply_move(dir: Vector2i) -> void:
+	cell += dir
+	global_position += Vector2(dir) * tile_size
 	print(global_position) #debug
-	$AnimatedSprite2D.global_position = global_position - dir * tile_size
+	$AnimatedSprite2D.global_position = global_position - Vector2(dir) * tile_size
 	
 	if sprite_node_pos_tween:
 		sprite_node_pos_tween.kill()
