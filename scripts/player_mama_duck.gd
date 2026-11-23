@@ -1,5 +1,5 @@
 class_name PlayerMamaDuck
-extends CharacterBody2D
+extends Node2D
 
 signal move_requested(direction: Vector2i) # used to call the flood fill code
 
@@ -28,6 +28,7 @@ func _physics_process(_delta: float) -> void:
 	
 # calls the flood fill with the direction specified in _physics_process	
 func request_move(dir: Vector2i) -> void:
+	print("move request")
 	move_requested.emit(dir)
 	
 # changed to be called from flood fill since that needs to validate the move

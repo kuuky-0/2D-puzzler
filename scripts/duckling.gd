@@ -10,6 +10,7 @@ var cell := Vector2i.ZERO
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	cell = Vector2i((global_position / tile_size).floor())
+	print("duckling", cell)
 	
 func apply_move(dir: Vector2i) -> void:
 	cell += dir

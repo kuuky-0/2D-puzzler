@@ -2,27 +2,34 @@ extends Node
 #signal move_requested(direction: Vector2i)
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 @export var player: PlayerMamaDuck
+@export var Duckling: Duckling
 const tile_size: Vector2 = Vector2(32, 32)
 var objects := {} # list of objects loaded from the tilemap that include rocks or other obstacles
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.move_requested.connect(_on_move_requested) # when player movement emits signal call the _on_move_requested function (move_requested.emit(dir) #dir = direction player wants to move
+	objects[Vector2i(2, 0)] = { "attachable": true, "node": Duckling}
 	# TODO populate objects, (getting ducklings and obstacles from level)
 func _on_move_requested(dir: Vector2i) -> void:
-	var group := floodFill() # run flood fill with the condition of if neighbords are ducks
+	print(player.cell)
+	var group := floodFill() # run flood fill with the condition of if neighbords are ducks (cell: true if in group)
 	# sort group (cells closest to the edge of dir come first)
-	var can_move := can_move_check(group, dir) # run dp on group to validate movement
+	# print(group)
+	var can_move := can_move_check(group, dir) # run dp on group to validate movement (cell: true if can move)
 	# check if the player can move
+	print(can_move)
 	if not can_move[player.cell]:
 		return
 	var movers := move_flood_fill(can_move) # run a second flood fill with the condition of if neighbors can move
+	print(movers)
 	player.apply_move(dir)
 	shift_objects(movers, dir)
+	return
 	# call the movement logic on the ducks and player move(movers: Dictionary) -> void
 	
 	
 func floodFill() -> Dictionary:
-	var group := {player.cell: true}
+	var group := {player.cell: true} # (cell: true if in group)
 	group[player.cell] = true
 	var queue: Array[Vector2i] = [player.cell]
 	while not queue.is_empty():
@@ -63,7 +70,6 @@ func move_flood_fill(can_move: Dictionary) -> Array[Vector2i]:
 	var movers: Array[Vector2i] = []
 	var connected := {player.cell: true} # initalize set
 	var queue: Array[Vector2i] = [player.cell]
-	
 	while not queue.is_empty():
 		var curr: Vector2i = queue.pop_front()
 		for dir in DIRECTIONS:
@@ -79,4 +85,16 @@ func move_flood_fill(can_move: Dictionary) -> Array[Vector2i]:
 # TODO applies moves for all the ducklings outside player + add the actual objects to move
 @warning_ignore("unused_parameter")
 func shift_objects(movers: Array[Vector2i], dir: Vector2i) -> void:
-	pass
+	for i in range(movers.size() - 1, -1, -1):
+		var old_cell: Vector2i = movers[i]
+		var new_cell: Vector2i = old_cell + dir
+		if not objects.has(old_cell):
+			continue
+
+		var entry = objects[old_cell]
+		objects.erase(old_cell)
+		objects[new_cell] = entry
+
+		var duck: Node = entry if entry is Node else entry.get("node")
+		if duck and duck.has_method("apply_move"):
+			duck.apply_move(dir)

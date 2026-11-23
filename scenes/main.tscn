@@ -4,14 +4,66 @@
 [ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://mjpn3bmshdp1" path="res://scenes/map.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c1s2y0bwwu8xj" path="res://scenes/duckling.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://c4nua45nq751g" path="res://scripts/movementvalidation.gd" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://bj51p44qvttpt" path="res://assets/sprite/Ducklings.png" id="6_tefeu"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6xl0"]
+atlas = ExtResource("6_tefeu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d0u6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6xl0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(32, 32)
 
 [node name="Main" type="Node2D" unique_id=1077369996]
 
-[node name="Player" parent="." unique_id=1320051738 instance=ExtResource("1_0wfyh")]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=46971557]
+
+[node name="Player" parent="CharacterBody2D" unique_id=1320051738 instance=ExtResource("1_0wfyh")]
+position = Vector2(16, 16)
 script = ExtResource("2_jyhfs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D/Player" unique_id=1051601945]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=53088545]
+position = Vector2(16, 16)
+shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="Map" parent="." unique_id=1892678315 instance=ExtResource("2_sugp2")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=784653236]
 
-[node name="Duckling" parent="." unique_id=927188820 instance=ExtResource("4_jyhfs")]
+[node name="movementmanager" type="Node2D" parent="." unique_id=1450991940 node_paths=PackedStringArray("player", "Duckling")]
+script = ExtResource("5_tbgi4")
+player = NodePath("../CharacterBody2D/Player")
+Duckling = NodePath("../CharacterBody2D2/Duckling")
+
+[node name="CharacterBody2D2" type="CharacterBody2D" parent="." unique_id=1171922372]
+
+[node name="Duckling" parent="CharacterBody2D2" unique_id=927188820 instance=ExtResource("4_jyhfs")]
+position = Vector2(80, 16)
+ugly = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D2/Duckling" unique_id=1936101384]
+scale = Vector2(1.9999999, 1.9999999)
+sprite_frames = SubResource("SpriteFrames_d0u6y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D2" unique_id=1103388541]
+position = Vector2(80, 16)
+shape = SubResource("RectangleShape2D_yf5fn")
