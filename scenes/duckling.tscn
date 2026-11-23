@@ -1,6 +1,49 @@
 [gd_scene format=3 uid="uid://c1s2y0bwwu8xj"]
 
 [ext_resource type="Script" uid="uid://ccv7si1nlf54q" path="res://scripts/duckling.gd" id="1_anckv"]
+[ext_resource type="Texture2D" uid="uid://bj51p44qvttpt" path="res://assets/sprite/Ducklings.png" id="2_d2fwl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byt34"]
+atlas = ExtResource("2_d2fwl")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6laa"]
+atlas = ExtResource("2_d2fwl")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4ih2"]
+atlas = ExtResource("2_d2fwl")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d0u6y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byt34")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6laa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4ih2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(32, 32)
 
 [node name="Duckling" type="Node2D" unique_id=927188820]
 script = ExtResource("1_anckv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=57548538]
+position = Vector2(9.536743e-07, 9.536743e-07)
+scale = Vector2(1.9999999, 1.9999999)
+sprite_frames = SubResource("SpriteFrames_d0u6y")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2086671625]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=533109837]
+shape = SubResource("RectangleShape2D_g4v7s")

@@ -2,13 +2,17 @@ extends Node
 #signal move_requested(direction: Vector2i)
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 @export var player: PlayerMamaDuck
-@export var Duckling: Duckling
+@export var duckling: Duckling
+@export var duckling2: Duckling
+@export var duckling3: Duckling
 const tile_size: Vector2 = Vector2(32, 32)
 var objects := {} # list of objects loaded from the tilemap that include rocks or other obstacles
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.move_requested.connect(_on_move_requested) # when player movement emits signal call the _on_move_requested function (move_requested.emit(dir) #dir = direction player wants to move
-	objects[Vector2i(2, 0)] = { "attachable": true, "node": Duckling}
+	objects[Vector2i(2, 0)] = { "attachable": true, "node": duckling}
+	objects[Vector2i(2, 2)] = { "attachable": true, "node": duckling2}
+	objects[Vector2i(4, 0)] = { "attachable": true, "node": duckling3}
 	# TODO populate objects, (getting ducklings and obstacles from level)
 func _on_move_requested(dir: Vector2i) -> void:
 	print(player.cell)
@@ -85,16 +89,12 @@ func move_flood_fill(can_move: Dictionary) -> Array[Vector2i]:
 # TODO applies moves for all the ducklings outside player + add the actual objects to move
 @warning_ignore("unused_parameter")
 func shift_objects(movers: Array[Vector2i], dir: Vector2i) -> void:
-	for i in range(movers.size() - 1, -1, -1):
-		var old_cell: Vector2i = movers[i]
-		var new_cell: Vector2i = old_cell + dir
-		if not objects.has(old_cell):
-			continue
-
-		var entry = objects[old_cell]
-		objects.erase(old_cell)
-		objects[new_cell] = entry
-
-		var duck: Node = entry if entry is Node else entry.get("node")
-		if duck and duck.has_method("apply_move"):
-			duck.apply_move(dir)
+		var new_objects := {}
+		for cell in movers:
+			new_objects[cell + dir] = objects[cell]
+			objects.erase(cell)
+		for new_cell in new_objects:
+			var temp = new_objects[new_cell]
+			objects[new_cell] = temp
+			print(temp)
+			temp["node"].apply_move(dir)
