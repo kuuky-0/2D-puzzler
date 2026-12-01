@@ -5,6 +5,7 @@ extends Node2D
 @onready var blink: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
 signal move_requested(direction: Vector2i) # used to call the flood fill code
+signal move_committed(dir: Vector2i, movers: Array[Vector2i])
 
 const tile_size: Vector2 = Vector2(32, 32)
 var sprite_node_pos_tween: Tween
@@ -18,7 +19,7 @@ func _ready() -> void:
 	
 	cell = Vector2i((global_position / tile_size).floor())	# gets player position in grid
 	cell = Vector2i((global_position / tile_size).floor())
-# I removed the ray casts because they will fail when they detect another duck
+
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_up"):
 		# _move(Vector2(0,-1))
@@ -54,6 +55,7 @@ func request_move(dir: Vector2i) -> void:
 func apply_move(dir: Vector2i) -> void:
 	cell += dir
 	global_position += Vector2(dir) * tile_size
+	move_committed.emit(dir)
 	
 	if blink == null:
 		return
