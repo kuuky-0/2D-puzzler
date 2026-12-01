@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1s2y0bwwu8xj"]
 
 [ext_resource type="Script" uid="uid://ccv7si1nlf54q" path="res://scripts/duckling.gd" id="1_anckv"]
-[ext_resource type="Texture2D" uid="uid://bj51p44qvttpt" path="res://assets/sprite/Ducklings.png" id="2_d2fwl"]
+[ext_resource type="Texture2D" uid="uid://can0wfpekuihu" path="res://assets/sprite/Ducklings.png" id="2_d2fwl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_byt34"]
 atlas = ExtResource("2_d2fwl")
@@ -30,6 +30,11 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"ugly",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
@@ -42,6 +47,7 @@ script = ExtResource("1_anckv")
 position = Vector2(0, 3.2499993)
 scale = Vector2(1.53125, 1.53125)
 sprite_frames = SubResource("SpriteFrames_d0u6y")
+animation = &"ugly"
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2086671625]
 
