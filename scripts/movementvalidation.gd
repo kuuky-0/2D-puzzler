@@ -5,6 +5,8 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, 
 @export var duckling: Duckling
 @export var duckling2: Duckling
 @export var duckling3: Duckling
+@export var duckling4: Duckling
+
 var maps: Array[Node] = []
 var selected_map: TileMap
 const tile_size: Vector2 = Vector2(32, 32)
@@ -54,7 +56,7 @@ func _ready() -> void:
 	# FIX: register ducklings at their real positions instead of hard-coded cells.
 	# Uses global_position (not duckling.cell) because the ducklings' own _ready
 	# runs after this one, so their .cell isn't set yet.
-	for d in [duckling, duckling2, duckling3]:
+	for d in [duckling, duckling2, duckling3, duckling4]:
 		objects[_node_cell(d)] = { "attachable": true, "node": d }
 	# TODO populate objects, (getting ducklings and obstacles from level)
 
