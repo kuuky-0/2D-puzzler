@@ -74,7 +74,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="Node2D" unique_id=1320051738]
+[node name="Mama Duck" type="CharacterBody2D" unique_id=1794180474]
+script = ExtResource("1_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1694206782]
+shape = SubResource("RectangleShape2D_g2els")
 
 [node name="MamaDuck" type="CharacterBody2D" parent="." unique_id=1794180474]
 script = ExtResource("1_g2els")
@@ -84,12 +88,18 @@ shape = SubResource("RectangleShape2D_g2els")
 
 [node name="up" type="RayCast2D" parent="MamaDuck" unique_id=1679685607]
 visible = false
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1102784683]
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+animation = &"blink"
+
+[node name="up" type="RayCast2D" parent="." unique_id=1679685607]
 position = Vector2(0, -32)
 target_position = Vector2(0, -32)
 hit_from_inside = true
 
 [node name="down" type="RayCast2D" parent="MamaDuck" unique_id=1944611447]
 visible = false
+[node name="down" type="RayCast2D" parent="." unique_id=1944611447]
 position = Vector2(0, 32)
 target_position = Vector2(0, 32)
 hit_from_inside = true

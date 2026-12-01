@@ -26,30 +26,40 @@ func _ready() -> void:
 		current_map.visible = (current_map == selected_map)
 		
 	# scan only  selected TileMap
+	# FIX: check which layers exist on the TileSet before asking for them
+	# (get_collision_polygons_count(0) errors when the TileSet has no physics layer)
+	var tile_set := selected_map.tile_set
+	var has_physics := tile_set.get_physics_layers_count() > 0
+	var has_solid_layer := tile_set.has_custom_data_layer_by_name("solid")
+	var has_water_layer := tile_set.has_custom_data_layer_by_name("water/win")
+
 	for layer in range(selected_map.get_layers_count()):
 		for tile_coords in selected_map.get_used_cells(layer):
 			var tile_data = selected_map.get_cell_tile_data(layer, tile_coords)
 			if tile_data == null:
 				continue
+			var world_pos: Vector2 = selected_map.to_global(selected_map.map_to_local(tile_coords))
+			var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
+
 			var is_solid: bool = false
-			if selected_map.tile_set.has_custom_data_layer_by_name("solid"): #check for obstacles
+			if has_solid_layer: #check for obstacles
 				is_solid = bool(tile_data.get_custom_data("solid"))
-			if tile_data.get_collision_polygons_count(0) > 0:
+			if has_physics and tile_data.get_collision_polygons_count(0) > 0:
 				is_solid = true
 			if is_solid:
-				var world_pos: Vector2 = selected_map.to_global(selected_map.map_to_local(tile_coords))
-				var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
 				objects[grid_cell] = {"attachable": false, "node": null}
-			if selected_map.tile_set and selected_map.tile_set.has_custom_data_layer_by_name("water/win"): #check for water
-				if bool(tile_data.get_custom_data("water/win")):
-					var world_pos: Vector2 = selected_map.to_global(selected_map.map_to_local(tile_coords))
-					var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
-					water_cells[grid_cell] = true
-					
-	objects[Vector2i(2, 0)] = { "attachable": true, "node": duckling}
-	objects[Vector2i(2, 2)] = { "attachable": true, "node": duckling2}
-	objects[Vector2i(4, 0)] = { "attachable": true, "node": duckling3}
+			if has_water_layer and bool(tile_data.get_custom_data("water/win")): #check for water
+				water_cells[grid_cell] = true
+
+	# FIX: register ducklings at their real positions instead of hard-coded cells.
+	# Uses global_position (not duckling.cell) because the ducklings' own _ready
+	# runs after this one, so their .cell isn't set yet.
+	for d in [duckling, duckling2, duckling3]:
+		objects[_node_cell(d)] = { "attachable": true, "node": d }
 	# TODO populate objects, (getting ducklings and obstacles from level)
+
+func _node_cell(n: Node2D) -> Vector2i:
+	return Vector2i((n.global_position / tile_size).floor())
 
 
 func _on_move_requested(dir: Vector2i) -> void:
@@ -103,10 +113,8 @@ func can_move_check(group: Dictionary, dir: Vector2i) -> Dictionary:
 	var can_mover := {}
 	for cell: Vector2i in order:
 		var destination := cell + dir
-		# TODO grid bound validation
-		if not 1: # grid bounds??
-			can_mover[cell] = false
-		elif group.has(destination): # destination should be checked first based on sorting function
+		# TODO grid bound validation 
+		if group.has(destination): # destination should be checked first based on sorting function
 			can_mover[cell] = can_mover[destination]
 		elif objects.has(destination): # should contain any obstacles 
 			can_mover[cell] = false

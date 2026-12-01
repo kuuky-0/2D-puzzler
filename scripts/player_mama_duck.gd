@@ -5,7 +5,7 @@ extends Node2D
 @onready var blink: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
 
 signal move_requested(direction: Vector2i) # used to call the flood fill code
-signal move_committed(dir: Vector2i, movers: Array[Vector2i])
+signal move_committed(direction: Vector2i) # undo/redo stack
 
 const tile_size: Vector2 = Vector2(32, 32)
 var sprite_node_pos_tween: Tween
@@ -15,11 +15,9 @@ func _ready() -> void:
 	if blink != null:
 		blink_timer()
 		
-	cell = Vector2i((global_position / tile_size).floor())
-	
 	cell = Vector2i((global_position / tile_size).floor())	# gets player position in grid
-	cell = Vector2i((global_position / tile_size).floor())
 
+# I removed the ray casts because they will fail when they detect another duck
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_up"):
 		# _move(Vector2(0,-1))
@@ -55,7 +53,7 @@ func request_move(dir: Vector2i) -> void:
 func apply_move(dir: Vector2i) -> void:
 	cell += dir
 	global_position += Vector2(dir) * tile_size
-	move_committed.emit(dir)
+	move_committed.emit(dir) # FIX: emitted once (it used to also fire again at the end)
 	
 	if blink == null:
 		return
@@ -65,8 +63,11 @@ func apply_move(dir: Vector2i) -> void:
 	#print(global_position) #debug
 	#$AnimatedSprite2D.global_position = global_position - Vector2(dir) * tile_size
 	
+	# animations
 	if sprite_node_pos_tween:
 		sprite_node_pos_tween.kill()
 	sprite_node_pos_tween = create_tween()
 	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	sprite_node_pos_tween.tween_property($AnimatedSprite2D, "position", Vector2.ZERO, 0.185).set_trans(Tween.TRANS_SINE)
+	sprite_node_pos_tween.tween_property(
+		blink, "position", Vector2.ZERO, 0.185 #use blink instead of $AnimatedSprite2D
+	).set_trans(Tween.TRANS_SINE)
