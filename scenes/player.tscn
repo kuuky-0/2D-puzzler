@@ -2,6 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://cllg2oy4enqm8" path="res://assets/sprite/MamaDuck-Sheet.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://can0wfpekuihu" path="res://assets/sprite/Ducklings.png" id="1_qhqgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("1_qhqgy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qlg0r"]
+atlas = ExtResource("1_qhqgy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("1_qhqgy")
+region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
 atlas = ExtResource("1_3vyb7")
@@ -19,6 +35,26 @@ region = Rect2(64, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qlg0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}],
+"loop": 0,
+"name": &"blink",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_0e48y")
 }, {
 "duration": 1.0,
@@ -34,45 +70,43 @@ animations = [{
 "texture": SubResource("AtlasTexture_0e48y")
 }],
 "loop": 1,
-"name": &"blink",
+"name": &"blinkOLD",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(16, 16)
-
 [node name="Player" type="Node2D" unique_id=1320051738]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1102784683]
-sprite_frames = SubResource("SpriteFrames_qhqgy")
-animation = &"blink"
-
-[node name="Mama Duck" type="CharacterBody2D" parent="." unique_id=1794180474]
+[node name="MamaDuck" type="CharacterBody2D" parent="." unique_id=1794180474]
 script = ExtResource("1_g2els")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mama Duck" unique_id=1694206782]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MamaDuck" unique_id=1694206782]
 shape = SubResource("RectangleShape2D_g2els")
 
-[node name="up" type="RayCast2D" parent="Mama Duck" unique_id=1679685607]
+[node name="up" type="RayCast2D" parent="MamaDuck" unique_id=1679685607]
 visible = false
 position = Vector2(0, -32)
 target_position = Vector2(0, -32)
 hit_from_inside = true
 
-[node name="down" type="RayCast2D" parent="Mama Duck" unique_id=1944611447]
+[node name="down" type="RayCast2D" parent="MamaDuck" unique_id=1944611447]
 visible = false
 position = Vector2(0, 32)
 target_position = Vector2(0, 32)
 hit_from_inside = true
 
-[node name="left" type="RayCast2D" parent="Mama Duck" unique_id=1638872468]
+[node name="left" type="RayCast2D" parent="MamaDuck" unique_id=1638872468]
 visible = false
 position = Vector2(-32, 0)
 target_position = Vector2(-32, 0)
 hit_from_inside = true
 
-[node name="right" type="RayCast2D" parent="Mama Duck" unique_id=236281721]
+[node name="right" type="RayCast2D" parent="MamaDuck" unique_id=236281721]
 visible = false
 position = Vector2(32, 0)
 target_position = Vector2(32, 0)
 hit_from_inside = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="MamaDuck" unique_id=1102784683]
+scale = Vector2(2.0000002, 2)
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+animation = &"blink"

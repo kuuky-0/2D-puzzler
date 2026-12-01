@@ -1,6 +1,9 @@
 class_name PlayerMamaDuck
 extends Node2D
 
+#@onready var blink: AnimatedSprite2D = $AnimatedSprite2D
+@onready var blink: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D")
+
 signal move_requested(direction: Vector2i) # used to call the flood fill code
 
 const tile_size: Vector2 = Vector2(32, 32)
@@ -8,7 +11,12 @@ var sprite_node_pos_tween: Tween
 var cell := Vector2i.ZERO # used in flood fill code to track player node position
 
 func _ready() -> void:
-	# gets player position in grid
+	if blink != null:
+		blink_timer()
+		
+	cell = Vector2i((global_position / tile_size).floor())
+	
+	cell = Vector2i((global_position / tile_size).floor())	# gets player position in grid
 	cell = Vector2i((global_position / tile_size).floor())
 # I removed the ray casts because they will fail when they detect another duck
 func _physics_process(_delta: float) -> void:
@@ -24,6 +32,17 @@ func _physics_process(_delta: float) -> void:
 	elif Input.is_action_just_pressed("ui_right"):
 		# _move(Vector2(1,0))
 		request_move(Vector2i.RIGHT)
+
+# plays blink animation
+func blink_timer():
+	while is_inside_tree(): # builtin godot function
+		await get_tree().create_timer(randf_range(5.0, 10.0)).timeout
+
+		if not is_inside_tree():
+			return
+
+		blink.play("blink")
+		await blink.animation_finished
 		
 	
 # calls the flood fill with the direction specified in _physics_process	
@@ -35,8 +54,14 @@ func request_move(dir: Vector2i) -> void:
 func apply_move(dir: Vector2i) -> void:
 	cell += dir
 	global_position += Vector2(dir) * tile_size
+	
+	if blink == null:
+		return
+	blink.global_position = global_position - Vector2(dir) * tile_size
+
+	
 	#print(global_position) #debug
-	$AnimatedSprite2D.global_position = global_position - Vector2(dir) * tile_size
+	#$AnimatedSprite2D.global_position = global_position - Vector2(dir) * tile_size
 	
 	if sprite_node_pos_tween:
 		sprite_node_pos_tween.kill()

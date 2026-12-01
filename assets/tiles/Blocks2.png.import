@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8orlrvb5jpeg"
-path="res://.godot/imported/MamaDuck-Sheet.png-6121f5ea5bed7fb16d2bc14c117d80da.ctex"
+uid="uid://by2xcdww7i7uf"
+path="res://.godot/imported/Blocks2.png-fddf08a8093535afab68e9ff233ef604.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/MamaDuck-Sheet.png"
-dest_files=["res://.godot/imported/MamaDuck-Sheet.png-6121f5ea5bed7fb16d2bc14c117d80da.ctex"]
+source_file="res://assets/tiles/Blocks2.png"
+dest_files=["res://.godot/imported/Blocks2.png-fddf08a8093535afab68e9ff233ef604.ctex"]
 
 [params]
 

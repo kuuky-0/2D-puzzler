@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://p523di4i44n5"]
 
-[ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/mama_duck.gd" id="1_0e48y"]
-[ext_resource type="Texture2D" uid="uid://dpqhs3fxfer10" path="res://assets/Blocks.png" id="1_lnu2h"]
-[ext_resource type="Texture2D" uid="uid://can0wfpekuihu" path="res://assets/Ducklings.png" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://c60p838gvkj28" path="res://assets/tiles/Blocks.png" id="1_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://can0wfpekuihu" path="res://assets/sprite/Ducklings.png" id="3_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lnu2h")

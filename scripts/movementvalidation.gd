@@ -2,41 +2,54 @@ extends Node
 #signal move_requested(direction: Vector2i)
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 @export var player: PlayerMamaDuck
-@export var map: TileMap
 @export var duckling: Duckling
 @export var duckling2: Duckling
 @export var duckling3: Duckling
+var maps: Array[Node] = []
+var selected_map: TileMap
 const tile_size: Vector2 = Vector2(32, 32)
 var objects := {} # list of objects loaded from the tilemap that include rocks or other obstacles
 signal game_won #needs to touch water.
 var water_cells := {} # water from the tilemap. Using paint in the TileSet editor and custom data layers
 # Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	player.move_requested.connect(_on_move_requested) # when player movement emits signal call the _on_move_requested function (move_requested.emit(dir) #dir = direction player wants to move
-	if map != null:
-		for layer: int in range(map.get_layers_count()):
-			for tile_coords: Vector2i in map.get_used_cells(layer):
-				var tile_data: TileData = map.get_cell_tile_data(layer, tile_coords)
-				if tile_data == null:
-					continue
-				var is_solid: bool = false
-				if map.tile_set and map.tile_set.has_custom_data_layer_by_name("solid"): #check for obstacles
-					is_solid = bool(tile_data.get_custom_data("solid"))
-				elif tile_data.get_collision_polygons_count(0) > 0:
-					is_solid = true
-				if is_solid:
-					var world_pos: Vector2 = map.to_global(map.map_to_local(tile_coords))
+
+	# pick a random map
+	randomize()
+	var maps_node = get_node("../Maps")
+	maps = maps_node.get_children()
+	selected_map = maps.pick_random() as TileMap
+	for current_map in maps:
+		current_map.visible = (current_map == selected_map)
+		
+	# scan only  selected TileMap
+	for layer in range(selected_map.get_layers_count()):
+		for tile_coords in selected_map.get_used_cells(layer):
+			var tile_data = selected_map.get_cell_tile_data(layer, tile_coords)
+			if tile_data == null:
+				continue
+			var is_solid: bool = false
+			if selected_map.tile_set.has_custom_data_layer_by_name("solid"): #check for obstacles
+				is_solid = bool(tile_data.get_custom_data("solid"))
+			if tile_data.get_collision_polygons_count(0) > 0:
+				is_solid = true
+			if is_solid:
+				var world_pos: Vector2 = selected_map.to_global(selected_map.map_to_local(tile_coords))
+				var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
+				objects[grid_cell] = {"attachable": false, "node": null}
+			if selected_map.tile_set and selected_map.tile_set.has_custom_data_layer_by_name("water/win"): #check for water
+				if bool(tile_data.get_custom_data("water/win")):
+					var world_pos: Vector2 = selected_map.to_global(selected_map.map_to_local(tile_coords))
 					var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
-					objects[grid_cell] = { "attachable": false, "node": null }
-				if map.tile_set and map.tile_set.has_custom_data_layer_by_name("water/win"): #check for water
-					if bool(tile_data.get_custom_data("water/win")):
-						var world_pos: Vector2 = map.to_global(map.map_to_local(tile_coords))
-						var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
-						water_cells[grid_cell] = true
+					water_cells[grid_cell] = true
+					
 	objects[Vector2i(2, 0)] = { "attachable": true, "node": duckling}
 	objects[Vector2i(2, 2)] = { "attachable": true, "node": duckling2}
 	objects[Vector2i(4, 0)] = { "attachable": true, "node": duckling3}
 	# TODO populate objects, (getting ducklings and obstacles from level)
+
 func _on_move_requested(dir: Vector2i) -> void:
 	#print(player.cell)
 	var group := floodFill() # run flood fill with the condition of if neighbords are ducks (cell: true if in group)
@@ -54,6 +67,8 @@ func _on_move_requested(dir: Vector2i) -> void:
 	if check_win():
 		print("You win!")
 		game_won.emit()
+		get_tree().change_scene_to_file("res://scenes/win_screen.tscn")
+		
 	return
 	# call the movement logic on the ducks and player move(movers: Dictionary) -> void
 	

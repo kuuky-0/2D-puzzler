@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://can0wfpekuihu"
-path="res://.godot/imported/Ducklings.png-9d0aa1d14e23b11375d856aada946c6e.ctex"
+uid="uid://qodgis4wormo"
+path="res://.godot/imported/Blocks3.png-79849f48e45fed0d2dabcce4c6ff90c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Ducklings.png"
-dest_files=["res://.godot/imported/Ducklings.png-9d0aa1d14e23b11375d856aada946c6e.ctex"]
+source_file="res://assets/tiles/Blocks3.png"
+dest_files=["res://.godot/imported/Blocks3.png-79849f48e45fed0d2dabcce4c6ff90c6.ctex"]
 
 [params]
 
