@@ -1,7 +1,7 @@
 extends Camera2D
 
-@export var target: PlayerMamaDuck # Assign your Player node
-@export var map: TileMap    # Assign your Map (TileMap or TileMapLayer)
+@export var target: PlayerMamaDuck 
+@export var map: TileMap   
 
 func _ready() -> void:
 	if map == null:

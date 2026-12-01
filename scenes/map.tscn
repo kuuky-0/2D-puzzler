@@ -1,22 +1,30 @@
 [gd_scene format=3 uid="uid://mjpn3bmshdp1"]
 
-[ext_resource type="Texture2D" uid="uid://dpqhs3fxfer10" path="res://assets/Blocks.png" id="1_4xfga"]
+[ext_resource type="Texture2D" uid="uid://dwhh8tjb0qe5j" path="res://assets/Blocks.png" id="1_4xfga"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_4xfga")
 0:0/0 = 0
+0:0/0/custom_data_0 = true
 1:0/0 = 0
+1:0/0/custom_data_0 = true
 2:0/0 = 0
+2:0/0/custom_data_0 = true
 3:0/0 = 0
 0:1/0 = 0
 1:1/0 = 0
 2:1/0 = 0
 3:1/0 = 0
 0:2/0 = 0
+0:2/0/custom_data_0 = true
 1:2/0 = 0
+1:2/0/custom_data_0 = true
 2:2/0 = 0
+2:2/0/custom_data_0 = true
 
 [sub_resource type="TileSet" id="TileSet_3v5im"]
+custom_data_layer_0/name = "solid"
+custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_iywne")
 
 [node name="TileMap" type="TileMap" unique_id=1166954562]

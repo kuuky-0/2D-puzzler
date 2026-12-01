@@ -2,6 +2,7 @@ extends Node
 #signal move_requested(direction: Vector2i)
 const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 @export var player: PlayerMamaDuck
+@export var map: TileMap
 @export var duckling: Duckling
 @export var duckling2: Duckling
 @export var duckling3: Duckling
@@ -10,6 +11,21 @@ var objects := {} # list of objects loaded from the tilemap that include rocks o
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.move_requested.connect(_on_move_requested) # when player movement emits signal call the _on_move_requested function (move_requested.emit(dir) #dir = direction player wants to move
+	if map != null:
+		for layer: int in range(map.get_layers_count()):
+			for tile_coords: Vector2i in map.get_used_cells(layer):
+				var tile_data: TileData = map.get_cell_tile_data(layer, tile_coords)
+				if tile_data == null:
+					continue
+				var is_solid: bool = false
+				if map.tile_set and map.tile_set.has_custom_data_layer_by_name("solid"):
+					is_solid = bool(tile_data.get_custom_data("solid"))
+				elif tile_data.get_collision_polygons_count(0) > 0:
+					is_solid = true
+				if is_solid:
+					var world_pos: Vector2 = map.to_global(map.map_to_local(tile_coords))
+					var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
+					objects[grid_cell] = { "attachable": false, "node": null }
 	objects[Vector2i(2, 0)] = { "attachable": true, "node": duckling}
 	objects[Vector2i(2, 2)] = { "attachable": true, "node": duckling2}
 	objects[Vector2i(4, 0)] = { "attachable": true, "node": duckling3}
