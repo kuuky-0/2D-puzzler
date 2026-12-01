@@ -45,7 +45,6 @@ script = ExtResource("1_anckv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=57548538]
 position = Vector2(0, 3.2499993)
-scale = Vector2(1.53125, 1.53125)
 sprite_frames = SubResource("SpriteFrames_d0u6y")
 animation = &"ugly"
 

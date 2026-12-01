@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://brcktmrgr31or"]
 
 [ext_resource type="PackedScene" uid="uid://c6hyieh23ac5v" path="res://scenes/player.tscn" id="1_0wfyh"]
-[ext_resource type="PackedScene" uid="uid://mjpn3bmshdp1" path="res://scenes/map.tscn" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://mjpn3bmshdp1" path="res://scenes/extraMapScenes/map.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c1s2y0bwwu8xj" path="res://scenes/duckling.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://b3vdnuocl562s" path="res://scenes/camera_2d.gd" id="4_tefeu"]
 [ext_resource type="Texture2D" uid="uid://can0wfpekuihu" path="res://assets/sprite/Ducklings.png" id="5_85g3d"]
@@ -133,6 +133,7 @@ ugly = true
 sprite = NodePath("AnimatedSprite2D2")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Duckling" unique_id=856752150]
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6tjlm")
 animation = &"black_eye"
 
@@ -142,6 +143,7 @@ position = Vector2(64, 64)
 sprite = NodePath("AnimatedSprite2D2")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Duckling2" unique_id=1249577679]
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6tjlm")
 
 [node name="Duckling3" parent="." unique_id=400007357 node_paths=PackedStringArray("sprite") instance=ExtResource("4_jyhfs")]
@@ -150,6 +152,7 @@ position = Vector2(128, 0)
 sprite = NodePath("AnimatedSprite2D2")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Duckling3" unique_id=584187256]
+scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6tjlm")
 
 [node name="Maps" type="Node2D" parent="." unique_id=295399389]
