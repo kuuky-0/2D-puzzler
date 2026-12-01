@@ -18,6 +18,10 @@ region = Rect2(48, 0, 16, 16)
 atlas = ExtResource("5_85g3d")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya4ey"]
+atlas = ExtResource("5_85g3d")
+region = Rect2(16, 16, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_6tjlm"]
 animations = [{
 "frames": [{
@@ -34,6 +38,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4ey")
+}],
+"loop": 1,
+"name": &"sick",
 "speed": 5.0
 }]
 
@@ -119,12 +131,13 @@ script = ExtResource("4_tefeu")
 target = NodePath("../Player")
 map = NodePath("../Maps/map")
 
-[node name="movementmanager" type="Node2D" parent="." unique_id=1450991940 node_paths=PackedStringArray("player", "duckling", "duckling2", "duckling3")]
+[node name="movementmanager" type="Node2D" parent="." unique_id=1450991940 node_paths=PackedStringArray("player", "duckling", "duckling2", "duckling3", "duckling4")]
 script = ExtResource("5_tbgi4")
 player = NodePath("../Player")
 duckling = NodePath("../Duckling")
 duckling2 = NodePath("../Duckling2")
 duckling3 = NodePath("../Duckling3")
+duckling4 = NodePath("../Duckling4")
 
 [node name="Duckling" parent="." unique_id=927188820 node_paths=PackedStringArray("sprite") instance=ExtResource("4_jyhfs")]
 z_index = 5
@@ -154,6 +167,17 @@ sprite = NodePath("AnimatedSprite2D2")
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Duckling3" unique_id=584187256]
 scale = Vector2(1.5, 1.5)
 sprite_frames = SubResource("SpriteFrames_6tjlm")
+
+[node name="Duckling4" parent="." unique_id=1295690478 node_paths=PackedStringArray("sprite") instance=ExtResource("4_jyhfs")]
+z_index = 5
+position = Vector2(128, -31)
+ugly = true
+sprite = NodePath("AnimatedSprite2D2")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Duckling4" unique_id=1794675702]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_6tjlm")
+animation = &"sick"
 
 [node name="Maps" type="Node2D" parent="." unique_id=295399389]
 
