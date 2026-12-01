@@ -32,12 +32,9 @@ duckling3 = NodePath("../Duckling3")
 
 [node name="Duckling" parent="." unique_id=927188820 instance=ExtResource("4_jyhfs")]
 position = Vector2(64, 0)
-ugly = true
 
 [node name="Duckling2" parent="." unique_id=761914896 instance=ExtResource("4_jyhfs")]
 position = Vector2(64, 64)
-ugly = true
 
 [node name="Duckling3" parent="." unique_id=400007357 instance=ExtResource("4_jyhfs")]
 position = Vector2(128, 0)
-ugly = true

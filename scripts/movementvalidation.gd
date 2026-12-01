@@ -8,6 +8,8 @@ const DIRECTIONS: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, 
 @export var duckling3: Duckling
 const tile_size: Vector2 = Vector2(32, 32)
 var objects := {} # list of objects loaded from the tilemap that include rocks or other obstacles
+signal game_won #needs to touch water.
+var water_cells := {} # water from the tilemap. Using paint in the TileSet editor and custom data layers
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.move_requested.connect(_on_move_requested) # when player movement emits signal call the _on_move_requested function (move_requested.emit(dir) #dir = direction player wants to move
@@ -18,7 +20,7 @@ func _ready() -> void:
 				if tile_data == null:
 					continue
 				var is_solid: bool = false
-				if map.tile_set and map.tile_set.has_custom_data_layer_by_name("solid"):
+				if map.tile_set and map.tile_set.has_custom_data_layer_by_name("solid"): #check for obstacles
 					is_solid = bool(tile_data.get_custom_data("solid"))
 				elif tile_data.get_collision_polygons_count(0) > 0:
 					is_solid = true
@@ -26,24 +28,32 @@ func _ready() -> void:
 					var world_pos: Vector2 = map.to_global(map.map_to_local(tile_coords))
 					var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
 					objects[grid_cell] = { "attachable": false, "node": null }
+				if map.tile_set and map.tile_set.has_custom_data_layer_by_name("water/win"): #check for water
+					if bool(tile_data.get_custom_data("water/win")):
+						var world_pos: Vector2 = map.to_global(map.map_to_local(tile_coords))
+						var grid_cell: Vector2i = Vector2i((world_pos / tile_size).floor())
+						water_cells[grid_cell] = true
 	objects[Vector2i(2, 0)] = { "attachable": true, "node": duckling}
 	objects[Vector2i(2, 2)] = { "attachable": true, "node": duckling2}
 	objects[Vector2i(4, 0)] = { "attachable": true, "node": duckling3}
 	# TODO populate objects, (getting ducklings and obstacles from level)
 func _on_move_requested(dir: Vector2i) -> void:
-	print(player.cell)
+	#print(player.cell)
 	var group := floodFill() # run flood fill with the condition of if neighbords are ducks (cell: true if in group)
 	# sort group (cells closest to the edge of dir come first)
 	# print(group)
 	var can_move := can_move_check(group, dir) # run dp on group to validate movement (cell: true if can move)
 	# check if the player can move
-	print(can_move)
+	#print(can_move)
 	if not can_move[player.cell]:
 		return
 	var movers := move_flood_fill(can_move) # run a second flood fill with the condition of if neighbors can move
-	print(movers)
+	#print(movers)
 	player.apply_move(dir)
 	shift_objects(movers, dir)
+	if check_win():
+		print("You win!")
+		game_won.emit()
 	return
 	# call the movement logic on the ducks and player move(movers: Dictionary) -> void
 	
@@ -112,5 +122,34 @@ func shift_objects(movers: Array[Vector2i], dir: Vector2i) -> void:
 		for new_cell in new_objects:
 			var temp = new_objects[new_cell]
 			objects[new_cell] = temp
-			print(temp)
+			#print(temp)
 			temp["node"].apply_move(dir)
+			
+func check_win() -> bool:
+	# Must be on a water tile
+	if not water_cells.has(player.cell):
+		#print(false)
+		return false
+		
+	# Count total normal and awesome non-ugly ducks in the level
+	var total_default_ducks: int = 0
+	for obj in objects.values():
+		if obj["node"] != null and obj["node"] is Duckling and not obj["node"].ugly:
+			total_default_ducks += 1
+			
+	# Check that no ugly ducks are connected to Mother Duck
+	var group := floodFill()
+	var connected_ugly_ducks: Array[Vector2i] = []
+	var connected_default_ducks: int = 0
+	
+	for cell: Vector2i in group.keys():
+		if cell == player.cell:
+			continue
+		if objects.has(cell) and objects[cell]["node"] != null and objects[cell]["node"].ugly: # check from "Ugly" checkbox
+			connected_ugly_ducks.append(cell)
+		else:
+			connected_default_ducks += 1
+	#debug
+	var won := connected_ugly_ducks.is_empty() and connected_default_ducks == total_default_ducks
+	print(won, " | ugly=", connected_ugly_ducks.size(), " | default=", connected_default_ducks, "/", total_default_ducks)
+	return won
