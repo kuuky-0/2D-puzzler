@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c1s2y0bwwu8xj" path="res://scenes/duckling.tscn" id="4_jyhfs"]
 [ext_resource type="Script" uid="uid://b3vdnuocl562s" path="res://scenes/camera_2d.gd" id="4_tefeu"]
 [ext_resource type="Script" uid="uid://c4nua45nq751g" path="res://scripts/movementvalidation.gd" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://bptfo0e054jt2" path="res://scripts/undo-redo.gd" id="7_o6xl0"]
 
 [node name="Main" type="Node2D" unique_id=1077369996]
 
@@ -38,3 +39,8 @@ position = Vector2(64, 64)
 
 [node name="Duckling3" parent="." unique_id=400007357 instance=ExtResource("4_jyhfs")]
 position = Vector2(128, 0)
+
+[node name="undo-redo_stackman" type="Node" parent="." unique_id=1621159161 node_paths=PackedStringArray("player", "move_man")]
+script = ExtResource("7_o6xl0")
+player = NodePath("../Player")
+move_man = NodePath("../movementmanager")

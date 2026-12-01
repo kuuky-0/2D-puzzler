@@ -39,8 +39,8 @@ size = Vector2(32, 32)
 script = ExtResource("1_anckv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=57548538]
-position = Vector2(9.536743e-07, 9.536743e-07)
-scale = Vector2(1.9999999, 1.9999999)
+position = Vector2(0, 3.2499993)
+scale = Vector2(1.53125, 1.53125)
 sprite_frames = SubResource("SpriteFrames_d0u6y")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2086671625]
