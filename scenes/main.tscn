@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://mjpn3bmshdp1" path="res://scenes/map.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c1s2y0bwwu8xj" path="res://scenes/duckling.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://b3vdnuocl562s" path="res://scenes/camera_2d.gd" id="4_tefeu"]
 [ext_resource type="Script" uid="uid://c4nua45nq751g" path="res://scripts/movementvalidation.gd" id="5_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1077369996]
@@ -15,7 +16,11 @@ scale = Vector2(2, 2)
 [node name="Player" parent="." unique_id=1320051738 instance=ExtResource("1_0wfyh")]
 script = ExtResource("2_jyhfs")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=784653236]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=784653236 node_paths=PackedStringArray("target", "map")]
+position_smoothing_enabled = true
+script = ExtResource("4_tefeu")
+target = NodePath("../Player")
+map = NodePath("../TileMap")
 
 [node name="movementmanager" type="Node2D" parent="." unique_id=1450991940 node_paths=PackedStringArray("player", "duckling", "duckling2", "duckling3")]
 script = ExtResource("5_tbgi4")
