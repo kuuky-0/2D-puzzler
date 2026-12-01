@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://brcktmrgr31or"]
 
 [ext_resource type="PackedScene" uid="uid://c6hyieh23ac5v" path="res://scenes/player.tscn" id="1_0wfyh"]
-[ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://mjpn3bmshdp1" path="res://scenes/map.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://c1s2y0bwwu8xj" path="res://scenes/duckling.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://ft3ritcrmpoh" path="res://scripts/undo-redo_stackman.gd" id="4_tbgi4"]
 [ext_resource type="Script" uid="uid://c4nua45nq751g" path="res://scripts/movementvalidation.gd" id="5_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1077369996]
 
 [node name="Player" parent="." unique_id=1320051738 instance=ExtResource("1_0wfyh")]
-script = ExtResource("2_jyhfs")
 
 [node name="Map" parent="." unique_id=1892678315 instance=ExtResource("2_sugp2")]
 
@@ -17,7 +16,7 @@ script = ExtResource("2_jyhfs")
 
 [node name="movementmanager" type="Node2D" parent="." unique_id=1450991940 node_paths=PackedStringArray("player", "duckling", "duckling2", "duckling3")]
 script = ExtResource("5_tbgi4")
-player = NodePath("../Player")
+player = NodePath("../Player/Mama Duck")
 duckling = NodePath("../Duckling")
 duckling2 = NodePath("../Duckling2")
 duckling3 = NodePath("../Duckling3")
@@ -33,3 +32,7 @@ ugly = true
 [node name="Duckling3" parent="." unique_id=400007357 instance=ExtResource("4_jyhfs")]
 position = Vector2(128, 0)
 ugly = true
+
+[node name="undo-redo" type="Node" parent="." unique_id=2125458516 node_paths=PackedStringArray("player")]
+script = ExtResource("4_tbgi4")
+player = NodePath("../Player/Mama Duck")

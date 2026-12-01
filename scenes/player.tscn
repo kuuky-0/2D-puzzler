@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://cllg2oy4enqm8" path="res://assets/sprite/MamaDuck-Sheet.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://depp0hgbykd4y" path="res://scripts/player_mama_duck.gd" id="1_g2els"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_0e48y"]
 atlas = ExtResource("1_3vyb7")
 region = Rect2(0, 0, 32, 32)
@@ -38,14 +41,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(16, 16)
-
 [node name="Player" type="Node2D" unique_id=1320051738]
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1102784683]
-sprite_frames = SubResource("SpriteFrames_qhqgy")
-animation = &"blink"
 
 [node name="Mama Duck" type="CharacterBody2D" parent="." unique_id=1794180474]
 script = ExtResource("1_g2els")
@@ -54,25 +50,25 @@ script = ExtResource("1_g2els")
 shape = SubResource("RectangleShape2D_g2els")
 
 [node name="up" type="RayCast2D" parent="Mama Duck" unique_id=1679685607]
-visible = false
 position = Vector2(0, -32)
 target_position = Vector2(0, -32)
 hit_from_inside = true
 
 [node name="down" type="RayCast2D" parent="Mama Duck" unique_id=1944611447]
-visible = false
 position = Vector2(0, 32)
 target_position = Vector2(0, 32)
 hit_from_inside = true
 
 [node name="left" type="RayCast2D" parent="Mama Duck" unique_id=1638872468]
-visible = false
 position = Vector2(-32, 0)
 target_position = Vector2(-32, 0)
 hit_from_inside = true
 
 [node name="right" type="RayCast2D" parent="Mama Duck" unique_id=236281721]
-visible = false
 position = Vector2(32, 0)
 target_position = Vector2(32, 0)
 hit_from_inside = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Mama Duck" unique_id=1102784683]
+sprite_frames = SubResource("SpriteFrames_qhqgy")
+animation = &"blink"
